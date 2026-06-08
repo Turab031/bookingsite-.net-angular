@@ -1,0 +1,45 @@
+<div class="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8 bg-slate-800/80 backdrop-blur-md p-10 rounded-3xl border border-slate-700/50 shadow-2xl">
+    <div>
+      <h2 class="mt-6 text-center text-3xl font-extrabold text-white">
+        {{ isLogin ? 'Sign in' : 'Create Account' }}
+      </h2>
+    </div>
+    
+    <div *ngIf="error" class="bg-red-900/40 border border-red-500/50 text-red-200 p-4 rounded-xl text-sm">
+      {{ error }}
+    </div>
+
+    <form class="mt-8 space-y-6" (ngSubmit)="submit()">
+      <div class="rounded-md shadow-sm space-y-4">
+        <div *ngIf="!isLogin">
+          <label class="sr-only">Name</label>
+          <input name="name" type="text" [(ngModel)]="form.name" required class="appearance-none rounded-xl relative block w-full px-4 py-3 border border-slate-700 bg-slate-900/50 placeholder-slate-400 text-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-colors" placeholder="Full Name">
+        </div>
+        <div>
+          <label class="sr-only">Email address</label>
+          <input name="email" type="email" [(ngModel)]="form.email" required class="appearance-none rounded-xl relative block w-full px-4 py-3 border border-slate-700 bg-slate-900/50 placeholder-slate-400 text-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-colors" placeholder="Email address">
+        </div>
+        <div>
+          <label class="sr-only">Password</label>
+          <input name="password" type="password" [(ngModel)]="form.password" required class="appearance-none rounded-xl relative block w-full px-4 py-3 border border-slate-700 bg-slate-900/50 placeholder-slate-400 text-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm transition-colors" placeholder="Password">
+        </div>
+      </div>
+
+      <div>
+        <button type="submit" [disabled]="loading" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-indigo-600 hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:ring-offset-slate-900 transition-all shadow-lg shadow-indigo-600/30">
+          <span *ngIf="loading" class="absolute left-0 inset-y-0 flex items-center pl-3">
+            <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+          </span>
+          {{ isLogin ? 'Sign In' : 'Register' }}
+        </button>
+      </div>
+      
+      <div class="text-center">
+        <a href="javascript:void(0)" (click)="toggle()" class="font-medium text-indigo-400 hover:text-indigo-300">
+          {{ isLogin ? "Don't have an account? Register" : 'Already have an account? Sign in' }}
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

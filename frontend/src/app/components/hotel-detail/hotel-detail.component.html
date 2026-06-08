@@ -1,0 +1,77 @@
+<div class="max-w-7xl mx-auto px-4 py-8" *ngIf="loading">
+  <div class="animate-pulse flex space-x-4">
+    <div class="flex-1 space-y-6 py-1">
+      <div class="h-48 bg-slate-800 rounded"></div>
+      <div class="space-y-3"><div class="h-4 bg-slate-800 rounded"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 py-12" *ngIf="!loading && hotel">
+  <!-- Header -->
+  <div class="relative rounded-3xl overflow-hidden h-96 mb-12 shadow-2xl">
+    <img [src]="hotel.imageUrl || 'https://images.unsplash.com/photo-1542314831-c6a4d14d8349'" class="w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-slate-900/40"></div>
+    <div class="absolute bottom-8 left-8 right-8">
+      <h1 class="text-5xl font-extrabold text-white mb-2">{{ hotel.name }}</h1>
+      <p class="text-xl text-slate-300">📍 {{ hotel.location }}</p>
+    </div>
+  </div>
+
+  <div class="bg-slate-800 rounded-3xl p-8 mb-12 border border-slate-700/50 shadow-lg">
+    <h2 class="text-2xl font-bold mb-4 text-white">About the Hotel</h2>
+    <p class="text-slate-300 mb-6 text-lg">{{ hotel.description }}</p>
+    <div class="inline-flex bg-slate-900/80 px-4 py-2 rounded-xl text-indigo-300 font-medium border border-indigo-900/50">
+      ✨ {{ hotel.amenities }}
+    </div>
+  </div>
+
+  <h2 class="text-3xl font-bold mb-8 pl-4 border-l-4 border-indigo-500 text-white">Available Rooms</h2>
+  
+  <!-- Global Date Picker for Booking -->
+  <div class="bg-indigo-900/20 rounded-2xl p-6 mb-8 border border-indigo-500/30 flex flex-wrap gap-4 items-end">
+    <div>
+      <label class="block text-sm text-indigo-300 mb-1">Check In</label>
+      <input type="date" [(ngModel)]="bookingData.checkIn" class="bg-slate-900 border border-slate-700 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+    </div>
+    <div>
+      <label class="block text-sm text-indigo-300 mb-1">Check Out</label>
+      <input type="date" [(ngModel)]="bookingData.checkOut" class="bg-slate-900 border border-slate-700 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+    </div>
+    <div *ngIf="error" class="text-red-400 font-medium ml-4 pb-2">{{ error }}</div>
+  </div>
+
+  <!-- Token success -->
+  <div *ngIf="bookingToken" class="bg-emerald-900/40 border border-emerald-500/50 text-emerald-200 p-6 rounded-2xl mb-8 flex items-center justify-between">
+    <div>
+      <h3 class="text-xl font-bold mb-1">Booking Confirmed!</h3>
+      <p class="text-emerald-300/80 text-sm">Your payment was simulated using a token system.</p>
+    </div>
+    <div class="bg-emerald-950 px-6 py-3 rounded-xl border border-emerald-500 text-center">
+      <span class="block text-xs uppercase tracking-wider text-emerald-400 mb-1">Token Number</span>
+      <span class="text-2xl font-mono font-bold tracking-tight">{{ bookingToken }}</span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div *ngFor="let room of hotel.rooms" class="bg-slate-800 rounded-3xl overflow-hidden shadow-lg border border-slate-700/50 relative">
+      <img [src]="room.imageUrl || 'https://images.unsplash.com/photo-1540518614846-7eded433c457'" class="w-full h-48 object-cover" />
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-4">
+          <h3 class="text-xl font-bold text-white">{{ room.type }}</h3>
+          <span class="bg-indigo-600 font-bold text-white px-3 py-1 rounded-lg text-sm">${{ room.pricePerNight }}/nt</span>
+        </div>
+        
+        <button 
+          *ngIf="room.isAvailable" 
+          (click)="bookRoom(room.id)" 
+          class="w-full mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-3 px-4 rounded-xl transition-all shadow-lg shadow-indigo-600/30">
+          Book This Room
+        </button>
+        <button *ngIf="!room.isAvailable" disabled class="w-full mt-2 bg-slate-700 text-slate-500 font-bold py-3 px-4 rounded-xl cursor-not-allowed">
+          Not Available
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
